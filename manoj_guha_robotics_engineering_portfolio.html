@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manoj Guha | Staff Robotics Software &amp; Firmware Engineer</title>
+    <meta name="description" content="Portfolio of Manoj Guha — Staff Robotics Software & Firmware Engineer specializing in ROS/ROS 2, Nav2, SLAM, NVIDIA Jetson TensorRT, STM32/ESP32, and Physical AI.">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090D16',
+                        surface: '#0F1623',
+                        cyanAccent: '#06B6D4',
+                        emeraldAccent: '#10B981',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Minimal Custom Styles for Technical Dot-Grid Background -->
+    <style>
+        .bg-dot-grid {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-dot-grid {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+        }
+        /* Offset anchor scroll for sticky navbar */
+        section[id] {
+            scroll-margin-top: 5rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200 transition-colors duration-200 bg-dot-grid">
+
+    <!-- =========================================================
+         STICKY TOP NAVIGATION BAR
+         ========================================================= -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-50/85 dark:bg-obsidian/85 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo with Pulsing Status Dot -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="font-mono text-sm sm:text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                        manojguha.github.io
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="#projects" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Projects</a>
+                    <a href="#experience" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Experience</a>
+                    <a href="#skills" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Skills</a>
+                    <a href="#achievements" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Achievements</a>
+                    <a href="#contact" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle, Resume PDF, Mobile Menu -->
+                <div class="flex items-center gap-2.5">
+                    <button id="theme-toggle" type="button" aria-label="Toggle Light/Dark Theme"
+                        class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-600 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+
+                    <a href="./resume.pdf" target="_blank" rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm shadow-cyan-500/20 transition-all">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                        <span>Resume PDF</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                        class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-600 dark:text-slate-300 hover:text-cyan-500 transition-colors">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-obsidian px-4 pt-3 pb-5 space-y-2">
+            <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60">Projects</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60">Experience</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60">Skills</a>
+            <a href="#achievements" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60">Achievements</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60">Contact</a>
+            <div class="pt-2">
+                <a href="./resume.pdf" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-sm font-semibold bg-cyan-600 hover:bg-cyan-500 text-white transition-colors">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Download Resume PDF</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- =========================================================
+             HERO SECTION & KEY METRICS STRIP
+             ========================================================= -->
+        <section class="pt-14 pb-16 sm:pt-20 sm:pb-20">
+            <!-- Main Heading & Subheading -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Manoj Guha
+            </h1>
+            <h2 class="mt-3 text-xl sm:text-2xl font-semibold text-cyan-600 dark:text-cyan-400 tracking-tight">
+                Staff Robotics Software &amp; Firmware Engineer
+            </h2>
+
+            <!-- Summary Paragraph -->
+            <p class="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+                7+ years of engineering experience (5+ years in autonomous robotics and embedded AI systems). Architecting production ROS/ROS 2 navigation stacks, GPU-accelerated perception pipelines (YOLOv5/TensorRT on NVIDIA Jetson), and deterministic embedded firmware (C/C++, STM32, ESP32) deployed across 10+ warehouse sites—combining classical SLAM &amp; Nav2 with modern Physical AI, imitation learning, and Sim2Real manipulation.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a href="#projects"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm shadow-cyan-500/20 transition-all">
+                    <span>Explore Projects</span>
+                    <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </a>
+
+                <a href="./resume.pdf" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-surface text-slate-800 dark:text-slate-200 hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Download Resume</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/manojguha/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-surface/70 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    <span>LinkedIn</span>
+                </a>
+
+                <a href="https://gitlab.com/manojguha" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-surface/70 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+                    <i data-lucide="git-branch" class="w-4 h-4"></i>
+                    <span>GitLab</span>
+                </a>
+
+                <a href="mailto:manojguha97@gmail.com"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-surface/70 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Email</span>
+                </a>
+            </div>
+
+            <!-- 4-Column Key Metrics Strip -->
+            <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-surface/90 shadow-sm">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">7+ Years</div>
+                    <div class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">Robotics &amp; Embedded Engineering</div>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-surface/90 shadow-sm">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-cyan-600 dark:text-cyan-400">10+ Sites</div>
+                    <div class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">Production Warehouse Fleet Deployments</div>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-surface/90 shadow-sm">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400">~30% Boost</div>
+                    <div class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">Jetson TensorRT YOLOv5 Throughput</div>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-surface/90 shadow-sm">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Top 5</div>
+                    <div class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">National Physical AI Hackathon (BTS)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             FLAGSHIP PROJECTS SECTION
+             ========================================================= -->
+        <section id="projects" class="py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Selected Builds</p>
+                    <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Flagship Projects</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">End-to-end autonomy, embedded control, and Sim2Real Physical AI</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Project Card 1: Kronis AMR -->
+                <article class="flex flex-col justify-between p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-cyan-500/50 transition-all shadow-sm">
+                    <div>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                                    Kronis AMR — Autonomous Mobile Robot
+                                </h3>
+                                <p class="mt-1 text-xs sm:text-sm font-mono text-cyan-600 dark:text-cyan-400">
+                                    Full-Stack Differential-Drive AMR &bull; ROS 2 Jazzy &bull; Nav2 &bull; ESP32 micro-ROS &bull; React
+                                </p>
+                            </div>
+                            <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 shrink-0">
+                                <i data-lucide="bot" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+
+                        <!-- Telemetry Spec Pills -->
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">10 kg Payload</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">~2 m/s Speed</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">50 Hz Dual-PID &amp; EKF</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Hardware PCNT</span>
+                        </div>
+
+                        <!-- Structured Highlights -->
+                        <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Deterministic Real-Time Control:</strong> Split high-level ROS 2 Jazzy autonomy (Raspberry Pi 5) from deterministic 50 Hz dual-PID motor control on ESP32 (micro-ROS), offloading quadrature decoding to hardware PCNT peripherals for zero-CPU-overhead tracking.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Robot URDF &amp; TF2 Tree:</strong> Authored an exact physical URDF and static/dynamic TF2 transform tree aligning LiDAR, IMU, wheel-encoder, and chassis frames to <code class="font-mono text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-700 dark:text-cyan-300">base_frame</code> for reliable Nav2 localization and obstacle avoidance.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Predictive Navigation &amp; Sensor Fusion:</strong> Implemented a 50 Hz EKF fusing wheel linear velocity with IMU yaw/angular rates to suppress slip-induced drift, paired with online async 2D SLAM, AMCL, and Nav2 MPPI trajectory sampling.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Kronis Navigator Web Dashboard:</strong> Built a React web app interfacing with ROS 2 over rosbridge WebSockets for voice-activated semantic waypoint routing, rack/bay logistics dispatching, live 2D occupancy/LiDAR pose streaming, and Foxglove Studio TF diagnostics.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Project Links -->
+                    <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2.5">
+                        <a href="https://docs.google.com/document/d/e/2PACX-1vRle74cPDcBwfOaXM18Ztsav42vSyHWxNmupFw2R1AKC1SC-uJJHVGwo1bt20H3jhIvrXfNPrQXcgGU/pub" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors">
+                            <span>Repo &amp; Demo Video</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <a href="https://docs.google.com/presentation/d/1Jioit-zj5-pneCiOe_uEpui_BSe0TXM5xksNl3_Pufs/edit?slide=id.g3eb233108a6_0_332#slide=id.g3eb233108a6_0_332" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                            <span>Architecture Slides</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <a href="https://gitlab.com/manojguha/kronis-amr-web-gui" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                            <span>Web GUI (GitLab)</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project Card 2: Physical AI & Sim2Real -->
+                <article class="flex flex-col justify-between p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface hover:border-emerald-500/50 transition-all shadow-sm">
+                    <div>
+                        <!-- Highlight Badge -->
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-4">
+                            <span>&#127942; Top 5 Finalist — National-Level Physical AI Hackathon (Bangalore Tech Summit)</span>
+                        </div>
+
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                                    Physical AI &amp; Sim2Real Robotic Manipulation
+                                </h3>
+                                <p class="mt-1 text-xs sm:text-sm font-mono text-emerald-600 dark:text-emerald-400">
+                                    Imitation Learning &amp; Embodied Agents &bull; ACT &bull; ORA &bull; MuJoCo &bull; 6-DoF SO-101
+                                </p>
+                            </div>
+                            <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+
+                        <!-- Telemetry Spec Pills -->
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">20,000+ GPU Steps</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">DeepSeek-V4.1</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">SAM 3 + GraspNet</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Sim2Real</span>
+                        </div>
+
+                        <!-- Structured Highlights -->
+                        <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                            <li class="flex gap-2.5">
+                                <span class="text-emerald-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Imitation Learning for Precision Insertion (ACT):</strong> Collected iterative leader-follower teleoperation demonstrations on a 6-DoF SO-101 robotic arm and trained an Action Chunking with Transformers (ACT) visuomotor policy on GPU for 20,000+ steps, achieving autonomous battery-to-holder insertion across varied item positions.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-emerald-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Zero-Shot Embodied Agentic Control (ORA + DeepSeek-V4.1 on MuJoCo):</strong> Deployed the Open Robot-Use Agent (ORA) harness powered by DeepSeek-V4.1 to execute unseen, multi-step manipulation tasks (such as multi-cube stacking) without task-specific training data using closed-loop frame-by-frame visual reasoning.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-emerald-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Modular Perception &amp; Grasping Sub-Agents:</strong> Orchestrated SAM 3 (concept segmentation) and GraspNet (grasp pose estimation) under the main embodied agent to ground target objects and execute robust grasps across MuJoCo simulation and real-time hardware runs.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Project Links -->
+                    <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2.5">
+                        <a href="https://docs.google.com/document/d/1Yn_WvaF9ceqp3b2W5Mub2YWodcK-w2gk2cpigBj3Jwo/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors">
+                            <span>Project Files &amp; Evaluation</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PROFESSIONAL EXPERIENCE SECTION (VERTICAL TIMELINE)
+             ========================================================= -->
+        <section id="experience" class="py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="mb-10">
+                <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Career Track</p>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Professional Experience</h2>
+            </div>
+
+            <div class="relative border-l border-slate-300 dark:border-slate-800 ml-3 sm:ml-4 space-y-12">
+                <!-- Role 1: Vimaan Robotics & AI -->
+                <div class="relative pl-7 sm:pl-10">
+                    <!-- Timeline Dot -->
+                    <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-obsidian"></span>
+
+                    <div class="p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Vimaan Robotics &amp; AI</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Bengaluru, India</p>
+                            </div>
+                            <!-- Stacked Titles -->
+                            <div class="flex flex-col sm:items-end gap-1 font-mono text-xs sm:text-sm">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-cyan-600 dark:text-cyan-400">Staff Firmware Engineer</span>
+                                    <span class="text-slate-400">|</span>
+                                    <span class="text-slate-600 dark:text-slate-300">Mar 2025 &ndash; Present</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-medium text-slate-700 dark:text-slate-300">Firmware Engineer</span>
+                                    <span class="text-slate-400">|</span>
+                                    <span class="text-slate-500 dark:text-slate-400">Feb 2022 &ndash; Mar 2025</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Embedded C &amp; Hardware Control:</strong> Developed STM32 C firmware (PDC/CCB) using circular ring buffers to manage peripheral power rails, USB port voltages, strobes, and beacons; established live control and monitoring via Tegra high-speed UART to Jetson Xavier NX ROS nodes with automated OTA firmware updates.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">System Architecture &amp; Fleet Scaling:</strong> Co-architected a configurable, parallel state-machine orchestrator coordinating multi-modal triggers (depth camera, TFmini, scene features, angle) and refactored configuration management across 10+ production customer sites.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">ROS 2 Migration:</strong> Led the migration of core production packages from deprecated ROS 1 Noetic to ROS 2, maintaining full feature parity while improving launch orchestration, fault handling, and system reliability.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">GPU-Accelerated Vision Pipeline:</strong> Increased TensorRT YOLOv5 object detection throughput by ~30% on NVIDIA Jetson Xavier NX by offloading image decoding and downscaling to onboard hardware accelerators.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">SLAM &amp; Critical Memory Debugging:</strong> Deployed 2D Cartographer SLAM (RPLIDAR S2) and ORB-SLAM (Intel RealSense) for real-time forklift-mounted (STMHE) localization relative to warehouse shelves; identified and fixed a critical upstream C++ memory leak in Cartographer that caused progressive RAM exhaustion and crashes.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">LiDAR &amp; Multi-Sensor Driver Integration:</strong> Integrated Slamtec RPLIDAR (S2, A1, A2), Orbbec 3D LiDAR, and TFmini sensors into ROS 1 with deterministic serial-number-based USB auto-discovery; debugged and patched an upstream RPLIDAR driver bug causing intermittent launch failures.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Linux Platform Bring-up:</strong> Led custom Ubuntu 20.04 / JetPack 5.04 OS bring-up, testing, and deployment across multi-unit fleets, managing chrony, usbguard, third-party camera drivers, and internal SDK packaging.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Cross-Platform Robotics Middleware:</strong> Engineered a Mosquitto MQTT-to-ROS bridge translating ROS topics and services for Android (Flutter) clients, replacing rosbridge for native multi-language support, live telemetry, and fail-safe handling.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 2: Brakes India Private Limited -->
+                <div class="relative pl-7 sm:pl-10">
+                    <!-- Timeline Dot -->
+                    <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-obsidian"></span>
+
+                    <div class="p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Brakes India Private Limited</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Chennai, India</p>
+                            </div>
+                            <div class="flex items-center gap-2 font-mono text-xs sm:text-sm">
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">R&amp;D Engineer</span>
+                                <span class="text-slate-400">|</span>
+                                <span class="text-slate-500 dark:text-slate-400">Sep 2019 &ndash; Feb 2022</span>
+                            </div>
+                        </div>
+
+                        <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Embedded C/C++ &amp; CAN Bus Integration:</strong> Developed embedded C/C++ firmware on PIC microcontrollers (MPLAB X IDE) implementing SAE J1939 and OBD CAN protocols to extract real-time vehicle telemetry and control an electromagnetic retarding system.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Low-Level Drivers &amp; Control:</strong> Implemented peripheral drivers (ADC, PWM, timers, UART, CAN) and closed-loop control algorithms for electromechanical braking subsystems.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-cyan-500 mt-1.5 shrink-0">&bull;</span>
+                                <span><strong class="text-slate-900 dark:text-slate-100">Automated Assembly Integration:</strong> Supported commissioning, sensor/actuator troubleshooting, and deployment on automated assembly lines for passenger vehicle braking systems.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TECHNICAL SKILLS SECTION (INTERACTIVE FILTER)
+             ========================================================= -->
+        <section id="skills" class="py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Engineering Stack</p>
+                    <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Technical Skills</h2>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="skill-filters" role="tablist" aria-label="Filter skills by category">
+                    <button type="button" data-filter="all" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-cyan-600 text-white shadow-sm">All</button>
+                    <button type="button" data-filter="robotics" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-600 dark:text-slate-300 hover:border-cyan-500/50">Robotics &amp; Autonomy</button>
+                    <button type="button" data-filter="embedded" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-600 dark:text-slate-300 hover:border-cyan-500/50">Embedded &amp; Edge</button>
+                    <button type="button" data-filter="ai" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-600 dark:text-slate-300 hover:border-cyan-500/50">AI &amp; Physical AI</button>
+                    <button type="button" data-filter="systems" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface text-slate-600 dark:text-slate-300 hover:border-cyan-500/50">Languages &amp; Systems</button>
+                </div>
+            </div>
+
+            <!-- Skill Category Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="skills-grid">
+                <!-- Category: Robotics & Autonomy -->
+                <div class="skill-card p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface" data-category="robotics">
+                    <div class="flex items-center gap-2 mb-3.5">
+                        <i data-lucide="compass" class="w-4 h-4 text-cyan-500"></i>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">Robotics &amp; Autonomy</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">ROS 1 (Noetic)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">ROS 2 (Jazzy)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Nav2 (MPPI, NavfnPlanner/A*)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Cartographer SLAM</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">ORB-SLAM</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">2D SLAM</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">AMCL</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">EKF Sensor Fusion</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">URDF/TF2</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Gazebo</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">MuJoCo</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Foxglove Studio</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">RViz2</span>
+                    </div>
+                </div>
+
+                <!-- Category: Embedded & Edge Hardware -->
+                <div class="skill-card p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface" data-category="embedded">
+                    <div class="flex items-center gap-2 mb-3.5">
+                        <i data-lucide="microchip" class="w-4 h-4 text-cyan-500"></i>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">Embedded &amp; Edge Hardware</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">STM32</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">ESP32 (micro-ROS, Hardware PCNT, PID)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">PIC Microcontrollers</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">NVIDIA Jetson (Linux/JetPack)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Raspberry Pi 5</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">UART / I2C / SPI / PWM</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">CAN (SAE J1939/OBD)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">LiDAR</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">IMU (BNO055)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Intel RealSense</span>
+                    </div>
+                </div>
+
+                <!-- Category: AI, Vision & Physical AI -->
+                <div class="skill-card p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface" data-category="ai">
+                    <div class="flex items-center gap-2 mb-3.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-500"></i>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">AI, Vision &amp; Physical AI</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">PyTorch</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">TensorRT</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">YOLOv5</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">OpenCV</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">ACT (Action Chunking with Transformers)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Open Robot-Use Agent (ORA)</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">SAM 3</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">GraspNet</span>
+                        <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Sim2Real Deployment</span>
+                    </div>
+                </div>
+
+                <!-- Category: Programming Languages & Systems -->
+                <div class="skill-card p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface" data-category="systems">
+                    <div class="flex items-center gap-2 mb-3.5">
+                        <i data-lucide="terminal" class="w-4 h-4 text-cyan-500"></i>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">Programming Languages &amp; Systems</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">C</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">C++</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Python</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Embedded C</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Bash</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Linux (Ubuntu)</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Docker</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Git/GitLab</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Fleet Management &amp; Diagnostics</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">WebSockets / ROSbridge</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Mosquitto MQTT</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">React</span>
+                            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">AI MCP Tools</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             ACHIEVEMENTS & EDUCATION SECTION (2-COLUMN GRID)
+             ========================================================= -->
+        <section id="achievements" class="py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="mb-8">
+                <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Recognition &amp; Credentials</p>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Achievements &amp; Education</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Achievements Card -->
+                <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Achievements &amp; Speaking</h3>
+                    </div>
+
+                    <ul class="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        <li class="flex gap-3">
+                            <span class="text-emerald-500 mt-1 shrink-0">&bull;</span>
+                            <span>
+                                <strong class="text-slate-900 dark:text-slate-100">Top 5 Finalist — National-Level Physical AI Hackathon (Bangalore Tech Summit):</strong> Recognized for real-time Sim2Real robotic arm manipulation combining ACT imitation learning and ORA embodied agentic control.
+                            </span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-cyan-500 mt-1 shrink-0">&bull;</span>
+                            <span>
+                                <strong class="text-slate-900 dark:text-slate-100">Invited Technical Talk (IEEE) — AMC Engineering College:</strong> Delivered an invited session on Autonomous Mobile Robots (AMRs), covering ROS 2 navigation architecture, sensor fusion, and real-world deployment trade-offs.
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Education Card -->
+                <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-5">
+                            <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Education</h3>
+                        </div>
+
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">
+                            Bachelor of Engineering (B.E.) in Mechatronics Engineering
+                        </h4>
+                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                            Kumaraguru College of Technology, Coimbatore
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Graduated 2019</span>
+                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold">CGPA: 8.56 / 10</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CONTACT SECTION
+             ========================================================= -->
+        <section id="contact" class="py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="p-7 sm:p-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface shadow-sm text-center">
+                <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Get In Touch</p>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    Let's Build Autonomous Systems Together
+                </h2>
+                <p class="mt-3 max-w-xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                    Interested in discussing Robotics Software, Embedded Firmware, Autonomy, or Physical AI? Feel free to reach out directly.
+                </p>
+
+                <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                    <!-- Copy Email Button -->
+                    <button id="copy-email-btn" type="button"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm shadow-cyan-500/20 transition-all">
+                        <i data-lucide="copy" id="copy-icon" class="w-4 h-4"></i>
+                        <i data-lucide="check" id="check-icon" class="w-4 h-4 hidden"></i>
+                        <span id="copy-email-text">Copy Email (manojguha97@gmail.com)</span>
+                    </button>
+
+                    <a href="https://www.linkedin.com/in/manojguha/" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        <span>LinkedIn</span>
+                    </a>
+
+                    <a href="https://gitlab.com/manojguha" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+                        <i data-lucide="git-branch" class="w-4 h-4"></i>
+                        <span>GitLab</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         MINIMAL FOOTER
+         ========================================================= -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 mt-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <p>&copy; 2026 Manoj Guha &bull; Bengaluru, India</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                <a href="mailto:manojguha97@gmail.com" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">manojguha97@gmail.com</a>
+                <span>&bull;</span>
+                <a href="tel:+918110936202" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">+91 8110936202</a>
+                <span>&bull;</span>
+                <a href="https://www.linkedin.com/in/manojguha/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">LinkedIn</a>
+                <span>&bull;</span>
+                <a href="https://gitlab.com/manojguha" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">GitLab</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         INTERACTIVE SCRIPTS (Theme, Skill Filter, Mobile Menu, Copy Email)
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide icons safely
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // ---------------------------------------------------------
+            // 1. Light / Dark Theme Toggle (Defaults to Dark Mode)
+            // ---------------------------------------------------------
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+
+            try {
+                const savedTheme = localStorage.getItem('mg_portfolio_theme');
+                if (savedTheme === 'light') {
+                    htmlEl.classList.remove('dark');
+                } else {
+                    htmlEl.classList.add('dark');
+                }
+            } catch (e) {
+                // Fallback if localStorage is restricted
+                htmlEl.classList.add('dark');
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const isDark = htmlEl.classList.toggle('dark');
+                    try {
+                        localStorage.setItem('mg_portfolio_theme', isDark ? 'dark' : 'light');
+                    } catch (e) {
+                        // Ignore storage errors
+                    }
+                });
+            }
+
+            // ---------------------------------------------------------
+            // 2. Mobile Navigation Menu Toggle
+            // ---------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu(forceClose = false) {
+                if (!mobileMenu) return;
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (forceClose || !isHidden) {
+                    mobileMenu.classList.add('hidden');
+                    menuIconOpen?.classList.remove('hidden');
+                    menuIconClose?.classList.add('hidden');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    menuIconOpen?.classList.add('hidden');
+                    menuIconClose?.classList.remove('hidden');
+                }
+            }
+
+            mobileMenuBtn?.addEventListener('click', () => toggleMobileMenu(false));
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            // ---------------------------------------------------------
+            // 3. Interactive Technical Skills Filter
+            // ---------------------------------------------------------
+            const filterBtns = document.querySelectorAll('.skill-filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            const activeBtnClasses = ['bg-cyan-600', 'text-white', 'shadow-sm', 'font-semibold'];
+            const inactiveBtnClasses = [
+                'border', 'border-slate-200', 'dark:border-slate-800',
+                'bg-white', 'dark:bg-surface', 'text-slate-600', 'dark:text-slate-300',
+                'hover:border-cyan-500/50', 'font-medium'
+            ];
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selected = btn.getAttribute('data-filter');
+
+                    // Update button styles
+                    filterBtns.forEach(b => {
+                        b.classList.remove(...activeBtnClasses);
+                        b.classList.add(...inactiveBtnClasses);
+                    });
+                    btn.classList.remove(...inactiveBtnClasses);
+                    btn.classList.add(...activeBtnClasses);
+
+                    // Filter cards
+                    skillCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (selected === 'all' || category === selected) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 4. Copy Email Button with Visual Feedback
+            // ---------------------------------------------------------
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const copyEmailText = document.getElementById('copy-email-text');
+            const copyIcon = document.getElementById('copy-icon');
+            const checkIcon = document.getElementById('check-icon');
+            const emailAddress = 'manojguha97@gmail.com';
+            let resetTimer = null;
+
+            function copyTextFallback(text) {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                let success = false;
+                try {
+                    success = document.execCommand('copy');
+                } catch (err) {
+                    success = false;
+                }
+                document.body.removeChild(tempInput);
+                return success;
+            }
+
+            copyEmailBtn?.addEventListener('click', () => {
+                copyTextFallback(emailAddress);
+
+                if (copyEmailText) copyEmailText.textContent = 'Copied! manojguha97@gmail.com';
+                copyIcon?.classList.add('hidden');
+                checkIcon?.classList.remove('hidden');
+                copyEmailBtn.classList.remove('bg-cyan-600', 'hover:bg-cyan-500');
+                copyEmailBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+
+                if (resetTimer) clearTimeout(resetTimer);
+                resetTimer = setTimeout(() => {
+                    if (copyEmailText) copyEmailText.textContent = 'Copy Email (manojguha97@gmail.com)';
+                    copyIcon?.classList.remove('hidden');
+                    checkIcon?.classList.add('hidden');
+                    copyEmailBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                    copyEmailBtn.classList.add('bg-cyan-600', 'hover:bg-cyan-500');
+                }, 2500);
+            });
+        });
+    </script>
+</body>
+</html>
